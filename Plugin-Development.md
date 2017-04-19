@@ -13,7 +13,7 @@ This is a quick guide to getting started with Alkahest plugin development in C# 
 ## Setup
 
 1. Create a `SimpleTestPlugin` C# class library project targeting the .NET Framework.
-2. Add a reference to the `Alkahest.Core` [NuGet package](https://www.nuget.org/packages/Alkahest.Core).
+2. Add a reference to the [`Alkahest.Core` NuGet package](https://www.nuget.org/packages/Alkahest.Core).
 3. Go to the project's properties and set the assembly name to `simple-test`.
 4. Create a `SimpleTestPlugin.cs` file in your project.
 
@@ -87,7 +87,7 @@ These are special functions that correspond to the `IPlugin.Start` and `IPlugin.
 
 In Python scripts, `__log__` is a special variable that refers to a `Log` instance configured specifically for your script package. All logging must be done through this object; writing output to the console will not work.
 
-Python scripts can import anything from `Alkahest.Core`. For example, you can do:
+Python scripts can import anything from [`Alkahest.Core`](https://github.com/alexrp/alkahest/tree/master/Alkahest.Core). For example, you can do:
 
 ```python
 from Alkahest.Core.Net.Protocol.Packets import *
