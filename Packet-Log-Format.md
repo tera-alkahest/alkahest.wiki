@@ -105,3 +105,5 @@ enum PacketLogDirection : uint8
 ```
 
 `op_code` indicates what kind of packet is being read. It shall be a valid opcode per `client_version` in the header.
+
+`length` shall be the length of `payload` in bytes. `payload` shall not include the packet header.
