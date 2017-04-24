@@ -78,7 +78,7 @@ Currently, `ipv6` is always `false`.
 
 The rest of the file is a series of packet entries until EOF is reached:
 
-```
+```c
 struct PacketLogEntry
 {
     uint64 timestamp;
