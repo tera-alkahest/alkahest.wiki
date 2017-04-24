@@ -1,4 +1,4 @@
-This page describes the `.pkt` packet log format used by Alkahest. C-like `enum`s and `struct`s will be used. `bool` is equivalent to `uint8` but only allows the values `1` and `0`. `string`s are written as in TERA's protocol and file formats, i.e. `NUL`-terminated UTF-16LE.
+This page describes the `.pkt` packet log format used by Alkahest. C-like `enum`s and `struct`s will be used. `bool` is equivalent to `uint8` but only allows the values `true` (`1`) and `false` (`0`). `string`s are written as in TERA's protocol and file formats, i.e. `NUL`-terminated UTF-16LE.
 
 # File Header
 
@@ -14,9 +14,26 @@ struct PacketLogHeader
 
 `magic` shall be the bytes `0x54`, `0x50`, `0x50`, `0x4C`, which is the string `"TPPL"` (TERA Proxy Packet Log) encoded as ASCII.
 
-`compressed`, if non-zero, indicates that the file is compressed with the DEFLATE algorithm. It's recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression). If `compressed` is non-zero, then from this point on, the file must be decompressed.
+`compressed`, if non-zero, indicates that the rest of the file is compressed with the DEFLATE algorithm. It's recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression).
 
 # Extended Header
+
+After the basic file header, extended information needed to understand the rest of the file follows:
+
+```c
+struct PacketLogExtendedHeader
+{
+    uint32 file_version;
+    PacketLogRegion region;
+    uint32 client_version;
+    uint32 server_count;
+    PacketLogServer servers[server_count];
+};
+```
+
+`file_version` is currently `0`.
+
+Valid `region` values are as follows:
 
 ```c
 enum PacketLogRegion : uint8
@@ -30,7 +47,15 @@ enum PacketLogRegion : uint8
     PACKET_LOG_TW = 6,
     PACKET_LOG_UK = 7
 };
+```
 
+`PACKET_LOG_DE` and `PACKET_LOG_FR` are only separate regions in the sense that they use a different SLS address than `PACKET_LOG_UK`.
+
+`client_version` is used to indicate which set of opcodes and packet definitions to use when processing the packet log. It might be `311383` or `313577`, for example.
+
+Server information is encoded as such:
+
+```c
 struct PacketLogServer
 {
     int32 id;
@@ -41,26 +66,19 @@ struct PacketLogServer
     uint8 proxy_ip[ipv6 ? 16 : 4];
     uint16 proxy_port;
 };
-
-struct PacketLogExtendedHeader
-{
-    uint32 file_version;
-    PacketLogRegion region;
-    uint32 client_version;
-    uint32 server_count;
-    PacketLogServer servers[server_count];
-};
 ```
+
+`id`, `name`, `real_ip`, and `real_port` shall be the original values from the official SLS. `id` uniquely identifies a server. `name` shall be taken from the `raw_name` attribute on the `name` element in the SLS response.
+
+`proxy_ip` and `proxy_port` indicate where the proxy server was listening.
+
+Currently, `ipv6` is always `false`.
 
 # Packet Entry
 
-```c
-enum PacketLogDirection : uint8
-{
-    PACKET_LOG_C2S = 0,
-    PACKET_LOG_S2C = 1
-};
+The rest of the file is a series of packet entries until EOF is reached:
 
+```
 struct PacketLogEntry
 {
     uint64 timestamp;
@@ -71,3 +89,19 @@ struct PacketLogEntry
     uint8 payload[length];
 };
 ```
+
+`timestamp` is Unix time in milliseconds.
+
+`server_id` is used to correlate the packet with one of the servers in the header.
+
+Valid `direction` values are as follows:
+
+```c
+enum PacketLogDirection : uint8
+{
+    PACKET_LOG_C2S = 0,
+    PACKET_LOG_S2C = 1
+};
+```
+
+`op_code` indicates what kind of packet is being read. It shall be a valid opcode per `client_version` in the header.
