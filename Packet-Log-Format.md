@@ -1,8 +1,22 @@
 This page describes the `.pkt` packet log format used by Alkahest. C-like `enum`s and `struct`s will be used. `bool` is equivalent to `uint8` but only allows the values `true` (`1`) and `false` (`0`). `string`s are written as in TERA's protocol and file formats, i.e. `NUL`-terminated UTF-16LE.
 
+# Basic Structure
+
+The overall structure can be described like this:
+
+```c
+struct PacketLogFile
+{
+    PacketLogHeader header;
+    PacketLogExtendedHeader ex_header;
+    PacketLogServerList server_list;
+    PacketLogEntry entries[];
+};
+```
+
 # File Header
 
-A packet log file starts with this simple header:
+A packet log file starts with this initial header:
 
 ```c
 struct PacketLogHeader
@@ -26,8 +40,6 @@ struct PacketLogExtendedHeader
     uint32 file_version;
     PacketLogRegion region;
     uint32 client_version;
-    uint32 server_count;
-    PacketLogServer servers[server_count];
 };
 ```
 
@@ -53,7 +65,19 @@ enum PacketLogRegion : uint8
 
 `client_version` is used to indicate which set of opcodes and packet definitions to use when processing the packet log. It might be `311383` or `313577`, for example.
 
-Server information is encoded as such:
+# Server List
+
+Following the extended header is the server list:
+
+```c
+struct PacketLogServerList
+{
+    uint32 count;
+    PacketLogServer list[count];
+};
+```
+
+Each server entry is encoded as such:
 
 ```c
 struct PacketLogServer
