@@ -49,7 +49,7 @@ enum PacketLogRegion : uint8
 };
 ```
 
-`PACKET_LOG_DE` and `PACKET_LOG_FR` are only separate regions in the sense that they use a different SLS address than `PACKET_LOG_UK`.
+`PACKET_LOG_DE` and `PACKET_LOG_FR` are only separate regions in the sense that they use different SLS addresses than `PACKET_LOG_UK`.
 
 `client_version` is used to indicate which set of opcodes and packet definitions to use when processing the packet log. It might be `311383` or `313577`, for example.
 
