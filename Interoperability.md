@@ -16,6 +16,8 @@ regions:
         connectHost: 127.0.1.2
 ```
 
-You'll need to do this for every region under `regions` that you plan to play on. This will instruct tera-proxy to connect to Alkahest's game proxies instead of connecting directly to the official servers. Since Alkahest and tera-proxy use the same port allocation scheme, you shouldn't need to change anything in that regard.
+You'll need to do this for every region under `regions` that you plan to play on. You should set ´connectHost` should be set to whatever IP address you used for `gameAddress` above.
+
+This will instruct tera-proxy to connect to Alkahest's game proxies instead of connecting directly to the official servers. Since Alkahest and tera-proxy use the same port allocation scheme, you shouldn't need to change anything in that regard.
 
 Once you've configured everything, simply run Alkahest and then tera-proxy. You should be able to log in.
