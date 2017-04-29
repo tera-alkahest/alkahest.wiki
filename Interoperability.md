@@ -6,7 +6,7 @@ To set this up, you'll need to make some changes to your configuration files for
 * `gameAddress`: Change this to some unused IP address where Alkahest will listen for tera-proxy's connections. For example, you can set it to `127.0.1.2`.
 * `adjustHostsFile` and `adjustNetworkShell`: Set these to `false` since tera-proxy will take care of this.
 
-In tera-proxy's configuration file (usually `config.yml`), you'll need to change the `regions` entry to look like this:
+In tera-proxy's configuration file (e.g. `config.yml`), you'll need to change the `regions` entry to look like this:
 
 ```yaml
 regions:
@@ -16,7 +16,7 @@ regions:
         connectHost: 127.0.1.2
 ```
 
-You'll need to do this for every region under `regions` that you plan to play on. You should set ´connectHost` should be set to whatever IP address you used for `gameAddress` above.
+You'll need to do this for every region under `regions` that you plan to play on. You should set `connectHost` should be set to whatever IP address you used for `gameAddress` above.
 
 This will instruct tera-proxy to connect to Alkahest's game proxies instead of connecting directly to the official servers. Since Alkahest and tera-proxy use the same port allocation scheme, you shouldn't need to change anything in that regard.
 
