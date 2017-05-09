@@ -14,6 +14,7 @@ regions:
     servers:
       all:
         connectHost: 127.0.1.2
+        connectPort: listenPort
 ```
 
 You'll need to do this for every region under `regions` that you plan to play on. You should set `connectHost` should be set to whatever IP address you used for `gameAddress` above.
