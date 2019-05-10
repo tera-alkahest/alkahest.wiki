@@ -1,4 +1,4 @@
-[tera-proxy](https://github.com/meishuu/tera-proxy) has support for connecting through Alkahest, allowing you to run both proxies at the same time. This is useful if you'd like to use plugins/scripts for both.
+[tera-proxy](https://github.com/tera-proxy) has support for connecting through Alkahest, allowing you to run both proxies at the same time. This is useful if you'd like to use plugins/scripts for both.
 
 To set this up, you'll need to make some changes to your configuration files for both proxies. In Alkahest's `alkahest-server.exe.config`, you'll need to change these values:
 
@@ -17,7 +17,7 @@ regions:
         connectPort: listenPort
 ```
 
-You'll need to do this for every region under `regions` that you plan to play on. You should set `connectHost` should be set to whatever IP address you used for `gameAddress` above.
+You'll need to do this for every region under `regions` that you plan to play on. `connectHost` should be set to whatever IP address you used for `gameAddress` above.
 
 This will instruct tera-proxy to connect to Alkahest's game proxies instead of connecting directly to the official servers. Since Alkahest and tera-proxy use the same port allocation scheme, you shouldn't need to change anything in that regard.
 
