@@ -56,12 +56,13 @@ enum PacketLogRegion : uint8
     PACKET_LOG_KR = 3,
     PACKET_LOG_NA = 4,
     PACKET_LOG_RU = 5,
-    PACKET_LOG_TW = 6,
-    PACKET_LOG_UK = 7
+    PACKET_LOG_TH = 6,
+    PACKET_LOG_TW = 7,
+    PACKET_LOG_UK = 8,
 };
 ```
 
-`PACKET_LOG_DE` and `PACKET_LOG_FR` are only separate regions in the sense that they use different SLS addresses than `PACKET_LOG_UK`. A writer is allowed to use `PACKET_LOG_UK` instead of differentiating between these three.
+`PACKET_LOG_DE` and `PACKET_LOG_FR` are only separate regions in the sense that they use different SLS addresses than `PACKET_LOG_UK`. A writer is allowed to just use `PACKET_LOG_UK` instead of differentiating between these three.
 
 `client_version` is used to indicate which set of opcodes and packet definitions to use when processing the packet log. It might be `311383` or `313577`, for example.
 
