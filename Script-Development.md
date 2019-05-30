@@ -1,4 +1,6 @@
-Scripting is the recommended way of extending Alkahest. Currently, you can write scripts in either C# or Python. This is a quick guide to getting started with scripting in either language, using an example script package called `simple_test`.
+Scripting is the recommended way of extending Alkahest. Currently, you can write scripts in either C# or Python.
+
+This is a quick guide to getting started with scripting in either language, using an example script package called `simple_test`.
 
 # C#
 
