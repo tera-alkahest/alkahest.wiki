@@ -28,7 +28,7 @@ struct PacketLogHeader
 
 `magic` shall be the bytes `0x54`, `0x50`, `0x50`, `0x4C`, which is the string `"TPPL"` (TERA Proxy Packet Log) encoded as ASCII.
 
-`compressed`, if non-zero, indicates that the rest of the file is compressed with the DEFLATE algorithm. It's recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression).
+`compressed`, if non-zero, indicates that the rest of the file is compressed with the DEFLATE algorithm. It is recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression).
 
 # Extended Header
 
@@ -95,7 +95,7 @@ struct PacketLogServer
 
 `id`, `name`, `real_ip`, and `real_port` shall be the original values from the official SLS. `id` uniquely identifies a server. `name` shall be taken from the `raw_name` attribute on the `name` element in the SLS response.
 
-`proxy_ip` and `proxy_port` indicate where the proxy server was listening.
+`real_ip` and `real_port` indicate where the official game server was listening. `proxy_ip` and `proxy_port` indicate where the proxy server was listening.
 
 Currently, `ipv6` is always `false`.
 
@@ -109,7 +109,7 @@ struct PacketLogEntry
     uint64 timestamp;
     int32 server_id;
     PacketLogDirection direction;
-    uint16 op_code;
+    uint16 code;
     uint16 length;
     uint8 payload[length];
 };
@@ -125,10 +125,10 @@ Valid `direction` values are as follows:
 enum PacketLogDirection : uint8
 {
     PACKET_LOG_C2S = 0,
-    PACKET_LOG_S2C = 1
+    PACKET_LOG_S2C = 1,
 };
 ```
 
-`op_code` indicates what kind of packet is being read. It shall be a valid opcode per `client_version` in the header.
+`code` indicates what kind of packet is being read. It shall be a valid operation code per `client_version` in the header.
 
 `length` shall be the length of `payload` in bytes. `payload` shall not include the packet header.
