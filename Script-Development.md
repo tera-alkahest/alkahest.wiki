@@ -75,7 +75,7 @@ def __stop__(proxies, log):
 
 You can have as many other Python files as you need, nested arbitrarily in sub-directories. `__init__.py` is special, however, as Alkahest will look for the `__start__` and `__stop__` functions in this file only. So, every script package must have this file at the very least.
 
-The `__start__` and `__stop__` functions serve the same purpose as the `__Start__` and `__Stop__` methods in C# scripts (see above).
+The `__start__` and `__stop__` functions serve the same purpose as the `__Start__` and `__Stop__` methods in C# script packages (see above).
 
 # Debugging
 
