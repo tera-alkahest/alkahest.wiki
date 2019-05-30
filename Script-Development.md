@@ -44,7 +44,7 @@ namespace Alkahest.Scripts.Example
 
 You can have as many other C# files as you need, nested arbitrarily in sub-directories. `Main.cs` is special, however, as Alkahest will look for a class containing the `__Start__` and `__Stop__` methods in this file only. So, every script package must have this file at the very least.
 
-`__Start__` is invoked when the proxy server is starting. The `proxies` parameter contains a list of proxy server corresponding to the official game servers. For example, on EU, you would get 4 instances - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance. The `log` parameter should be used for all logging in the script package, rather than relying on console I/O.
+`__Start__` is invoked when the proxy server is starting. The `proxies` parameter contains a list of proxy server instances corresponding to the official game servers. For example, on EU, you would get 4 instances - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance. The `log` parameter should be used for all logging in the script package, rather than relying on console I/O.
 
 `__Stop__` is invoked when the proxy server is stopping. The parameters are the same as the ones passed to `__Start__`.
 
