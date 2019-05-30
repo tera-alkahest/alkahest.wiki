@@ -46,12 +46,6 @@ You can have as many other C# files as you need, nested arbitrarily in sub-direc
 
 `__Stop__` is invoked when the proxy server is stopping. The parameters are the same as the ones passed to `__Start__`.
 
-## Debugging
-
-If an exception occurs in a script package, whether during startup/shutdown or in a packet handler, Alkahest will catch it and print it to the log. This is usually enough to get an idea of what went wrong. In some cases, though, you may want to inspect the state of your code more closely with a debugger.
-
-To do this, simply attach a debugger (e.g. Visual Studio) to the Alkahest process. When Alkahest detects the presence of a debugger, it will let these exceptions bubble up so the debugger can catch them and suspend the process. You can also insert explicit calls to [`System.Diagnostics.Debugger.Break()`](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.debugger.break?view=netframework-4.7.2) in your code in order to break into the debugger.
-
 # Python
 
 ## Conventions
@@ -77,4 +71,10 @@ def __stop__(proxies, log):
     log.Basic("Stopped simple_test script")
 ```
 
-## Debugging
+You can have as many other Python files as you need, nested arbitrarily in sub-directories. `__init__.py` is special, however, as Alkahest will look for the `__start__` and `__stop__` functions in this file only. So, every script package must have this file at the very least.
+
+# Debugging
+
+If an exception occurs in a script package, whether during startup/shutdown or in a packet handler, Alkahest will catch it and print it to the log. This is usually enough to get an idea of what went wrong. In some cases, though, you may want to inspect the state of your code more closely with a debugger.
+
+To do this, simply attach a debugger (e.g. Visual Studio) to the Alkahest process. When Alkahest detects the presence of a debugger, it will let these exceptions bubble up so the debugger can catch them and suspend the process. You can also insert explicit calls to [`System.Diagnostics.Debugger.Break()`](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.debugger.break?view=netframework-4.7.2) in your code in order to break into the debugger.
