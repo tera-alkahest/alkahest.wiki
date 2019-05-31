@@ -56,9 +56,10 @@ enum PacketLogRegion : uint8
     PACKET_LOG_KR = 3,
     PACKET_LOG_NA = 4,
     PACKET_LOG_RU = 5,
-    PACKET_LOG_TH = 6,
-    PACKET_LOG_TW = 7,
-    PACKET_LOG_UK = 8,
+    PACKET_LOG_SE = 6,
+    PACKET_LOG_TH = 7,
+    PACKET_LOG_TW = 8,
+    PACKET_LOG_UK = 9,
 };
 ```
 
