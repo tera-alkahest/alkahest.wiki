@@ -126,7 +126,7 @@ The entry should look like this:
 ```json
     {
         "kind": "csharp",
-        "name": "csharp_example",
+        "name": "simple_test",
         "description": "A simple test script package.",
         "license": "ISC",
         "owner": "your-username",
