@@ -100,6 +100,9 @@ First, your script package must contain a `package.json` file. For the examples 
         "LICENSE.md",
         "Main.cs",
         "README.md"
+    ],
+    "assets": [
+        "datacenter"
     ]
 }
 ```
@@ -108,6 +111,7 @@ First, your script package must contain a `package.json` file. For the examples 
 * You will need to list all C#/Python files in your script package within the `files` array.
 * `contributors` should contain at least your own GitHub username.
 * `version` should be bumped whenever you want to indicate to users that their `update` command should fetch files anew.
+* `assets` is optional. It specifies which kinds of assets the package requires, if any.
 
 You will also want to add a `.gitignore` file looking like this:
 
