@@ -1,7 +1,5 @@
 This is a list of all known Alkahest plugins.
 
-If you're adding your plugin to the list, please link to your repository and use the value of your plugin's `IPlugin.Name` property as the link label.
-
 # Plugins
 
 | Plugin | Description |
