@@ -51,12 +51,12 @@ namespace Alkahest.Plugins.SimpleTest
 
         static readonly Log _log = new Log(typeof(SimpleTestPlugin));
 
-        public void Start(GameProxy[] proxies)
+        public void Start(PluginContext context, GameProxy[] proxies)
         {
             _log.Basic("Simple test plugin started");
         }
 
-        public void Stop(GameProxy[] proxies)
+        public void Stop(PluginContext context, GameProxy[] proxies)
         {
             _log.Basic("Simple test plugin stopped");
         }
@@ -66,7 +66,7 @@ namespace Alkahest.Plugins.SimpleTest
 
 You do not need to register your plugin class anywhere; simply implementing `Alkahest.Core.Plugins.IPlugin` is enough for Alkahest to find and instantiate your plugin class. Note that if you add a constructor to your plugin class, it must have an empty parameter list.
 
-`__Start__` is invoked when the proxy server is starting. The `proxies` parameter contains a list of proxy server instances corresponding to the official game servers. For example, on EU, you would get 4 instances - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance.
+`__Start__` is invoked when the proxy server is starting. The `context` parameter provides functionality such as data center access. The `proxies` parameter contains a list of proxy server instances corresponding to the official game servers. For example, on EU, you would get 4 instances - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance.
 
 `__Stop__` is invoked when the proxy server is stopping. The parameters are the same as the ones passed to `__Start__`.
 
