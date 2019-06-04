@@ -150,3 +150,10 @@ The entry should look like this:
 * `owner` and `repository` together should point to the GitHub repository you pushed your script package to.
 
 Once your pull request is merged, you will be able to use Alkahest's package management commands (such as `install` and `update`) to work with it.
+
+# See Also
+
+* [README.md for the `csharp` plugin](https://github.com/tera-alkahest/alkahest/blob/master/Alkahest.Plugins.CSharp/README.md)
+* [README.md for the `python` plugin](https://github.com/tera-alkahest/alkahest/blob/master/Alkahest.Plugins.Python/README.md)
+* [The `csharp_example` package](https://github.com/tera-alkahest/alkahest-csharp-example)
+* [The `python_example` package](https://github.com/tera-alkahest/alkahest-python-example)
