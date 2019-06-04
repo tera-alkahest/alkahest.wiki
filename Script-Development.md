@@ -1,6 +1,6 @@
-Scripting is the recommended way of extending Alkahest. Currently, you can write scripts in either C# or Python.
+Scripting is the recommended way of extending Alkahest. Currently, with the default plugins shipping with Alkahest, you can write scripts in either C# or Python.
 
-This is a quick guide to getting started with scripting in either language, using an example script package called `simple_test`. Replace that name with whatever is appropriate for your script package.
+This is a quick guide to getting started with scripting in either language, using an example script package called `simple_test`. Replace that name (and other related names under the Conventions section(s) below) with whatever is appropriate.
 
 # C#
 
@@ -24,19 +24,20 @@ Your `Main.cs` should look like this:
 ```csharp
 using Alkahest.Core.Logging;
 using Alkahest.Core.Net.Game;
+using Alkahest.Plugins.CSharp;
 
 namespace Alkahest.Scripts.Example
 {
     public static class ExampleScript
     {
-        public static void __Start__(GameProxy[] proxies, Log log)
+        public static void __Start__(CSharpScriptContext context, GameProxy[] proxies)
         {
-            _log.Basic("Started simple_test script");
+            context.Log.Basic("Started simple_test script");
         }
 
-        public static void __Stop__(GameProxy[] proxies, Log log)
+        public static void __Stop__(CSharpScriptContext context, GameProxy[] proxies)
         {
-            log.Basic("Stopped simple_test script");
+            context.Log.Basic("Stopped simple_test script");
         }
     }
 }
@@ -44,7 +45,11 @@ namespace Alkahest.Scripts.Example
 
 You can have as many other C# files as you need, nested arbitrarily in sub-directories. `Main.cs` is special, however, as Alkahest will look for a class containing the `__Start__` and `__Stop__` methods in this file only. So, every script package must have this file at the very least.
 
-`__Start__` is invoked when the proxy server is starting. The `proxies` parameter contains a list of proxy server objects corresponding to the official game servers. For example, on EU, you would get 4 objects - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance. The `log` parameter should be used for all logging in the script package, rather than relying on console I/O.
+`__Start__` is invoked when the proxy server is starting.
+
+The `context` parameter provides functionality such as data center access and logging via the `Data` and `Log` properties, respectively. Logging from script packages should always go through the context object rather than normal console I/O.
+
+The `proxies` parameter contains a list of proxy server objects corresponding to the official game servers. For example, on EU, you would get 4 objects - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance.
 
 `__Stop__` is invoked when the proxy server is stopping. The parameters are the same as the ones passed to `__Start__`.
 
@@ -66,10 +71,10 @@ You can have as many other C# files as you need, nested arbitrarily in sub-direc
 Your `__init__.py` should look like this:
 
 ```python
-def __start__(proxies, log):
+def __start__(context, proxies):
     log.Basic("Started simple_test script")
 
-def __stop__(proxies, log):
+def __stop__(context, proxies):
     log.Basic("Stopped simple_test script")
 ```
 
@@ -118,6 +123,8 @@ You will also want to add a `.gitignore` file looking like this:
 ```
 /manifest.json
 ```
+
+(Alkahest adds `manifest.json` to keep track of installed package files. You do not want this in Git.)
 
 You should also add `README.md` and `LICENSE.md` files for your script package. Which license you use is up to you, but I would recommend the [ISC License](https://spdx.org/licenses/ISC.html).
 
