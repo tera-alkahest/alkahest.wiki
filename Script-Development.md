@@ -1,23 +1,19 @@
-Scripting is the recommended way of extending Alkahest. Currently, with the default plugins shipping with Alkahest, you can write scripts in either C# or Python.
+Scripting is the recommended way of extending Alkahest. This is a quick guide to getting started with scripting in C#, using an example script package called `simple_test`. Replace that name (and other related names under the Conventions section(s) below) with whatever is appropriate.
 
-This is a quick guide to getting started with scripting in either language, using an example script package called `simple_test`. Replace that name (and other related names under the Conventions section(s) below) with whatever is appropriate.
-
-# C#
-
-## Conventions
+# Conventions
 
 * GitHub repository name: `alkahest-simple-test`
 * Script package directory: `simple_test`
 * Script namespace: `Alkahest.Scripts.SimpleTest`
 * Script class name: `SimpleTestScript`
 
-## Setup
+# Setup
 
-1. Navigate to the `CSharp` directory in your Alkahest directory.
+1. Navigate to the `Packages` directory in your Alkahest directory.
 2. Create a directory called `simple_test` and open it.
 3. Create a file called `Main.cs`.
 
-## Basic Structure
+# Basic Structure
 
 Your `Main.cs` should look like this:
 
@@ -53,35 +49,6 @@ The `proxies` parameter contains a list of proxy server objects corresponding to
 
 `__Stop__` is invoked when the proxy server is stopping. The parameters are the same as the ones passed to `__Start__`.
 
-# Python
-
-## Conventions
-
-* GitHub repository name: `alkahest-simple-test`
-* Script package directory: `simple_test`
-
-## Setup
-
-1. Navigate to the `Python` directory in your Alkahest directory.
-2. Create a directory called `simple_test` and open it.
-3. Create a file called `__init__.py`.
-
-## Basic Structure
-
-Your `__init__.py` should look like this:
-
-```python
-def __start__(context, proxies):
-    log.Basic("Started simple_test script")
-
-def __stop__(context, proxies):
-    log.Basic("Stopped simple_test script")
-```
-
-You can have as many other Python files as you need, nested arbitrarily in sub-directories. `__init__.py` is special, however, as Alkahest will look for the `__start__` and `__stop__` functions in this file only. So, every script package must have this file at the very least.
-
-The `__start__` and `__stop__` functions serve the same purpose as the `__Start__` and `__Stop__` methods in C# script packages (see above).
-
 # Debugging
 
 If an exception occurs in a script package, whether during startup/shutdown or in a packet handler, Alkahest will catch it and print it to the log. This is usually enough to get an idea of what went wrong. In some cases, though, you may want to inspect the state of your code more closely with a debugger.
@@ -92,7 +59,7 @@ To do this, simply attach a debugger (e.g. Visual Studio) to the Alkahest proces
 
 If you want to distribute your script package via the Alkahest package registry, you will need to do a few extra steps.
 
-First, your script package must contain a `package.json` file. For the examples above, it would look like this:
+First, your script package must contain a `package.json` file. For the example above, it would look like this:
 
 ```json
 {
@@ -112,8 +79,7 @@ First, your script package must contain a `package.json` file. For the examples 
 }
 ```
 
-* Replace `Main.cs` with `__init__.py` for Python script packages.
-* You will need to list all C#/Python files in your script package within the `files` array.
+* You will need to list all C# files in your script package within the `files` array.
 * `contributors` should contain at least your own GitHub username.
 * `version` should be bumped whenever you want to indicate to users that their `update` command should fetch files anew.
 * `assets` is optional. It specifies which kinds of assets the package requires, if any.
@@ -136,7 +102,6 @@ The entry should look like this:
 
 ```json
     {
-        "kind": "csharp",
         "name": "simple_test",
         "description": "A simple test script package.",
         "license": "ISC",
@@ -145,8 +110,7 @@ The entry should look like this:
     }
 ```
 
-* Replace `csharp` with `python` for Python script packages.
-* If you decided on a different license, replace `ISC` with the [SPDX identifier](https://spdx.org/licenses/) of that license.
+* If you decided on a different license, replace `ISC` with the [SPDX identifier](https://spdx.org/licenses) of that license.
 * `owner` and `repository` together should point to the GitHub repository you pushed your script package to.
 
 Once your pull request is merged, you will be able to use Alkahest's package management commands (such as `install` and `update`) to work with it.
@@ -154,6 +118,4 @@ Once your pull request is merged, you will be able to use Alkahest's package man
 # See Also
 
 * [README.md for the `csharp` plugin](https://github.com/tera-alkahest/alkahest/blob/master/Alkahest.Plugins.CSharp/README.md)
-* [README.md for the `python` plugin](https://github.com/tera-alkahest/alkahest/blob/master/Alkahest.Plugins.Python/README.md)
-* [The `csharp_example` package](https://github.com/tera-alkahest/alkahest-csharp-example)
-* [The `python_example` package](https://github.com/tera-alkahest/alkahest-python-example)
+* [The `example` package (works as a GitHub template)](https://github.com/tera-alkahest/alkahest-example)
