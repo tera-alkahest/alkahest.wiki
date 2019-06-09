@@ -22,9 +22,9 @@ using Alkahest.Core.Logging;
 using Alkahest.Core.Net.Game;
 using Alkahest.Plugins.CSharp;
 
-namespace Alkahest.Scripts.Example
+namespace Alkahest.Scripts.SimpleTest
 {
-    public static class ExampleScript
+    public static class SimpleTestScript
     {
         public static void __Start__(CSharpScriptContext context)
         {
