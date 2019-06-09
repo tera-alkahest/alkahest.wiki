@@ -71,7 +71,7 @@ namespace Alkahest.Plugins.SimpleTest
 }
 ```
 
-You do not need to register your plugin class anywhere; simply implementing `Alkahest.Core.Plugins.IPlugin` and adding a constructor taking an `Alkahest.Core.Plugins.PluginContext` parameter is enough for Alkahest to find and instantiate your plugin class. The `context` parameter provides functionality such as data center access and a list of server proxy (`Alkahest.Core.Net.Game.GameProxy`) instances, each corresponding to an official server. For example, on EU, you would get 4 instances - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance.
+You do not need to register your plugin class anywhere; simply implementing `Alkahest.Core.Plugins.IPlugin` and adding a constructor taking an `Alkahest.Core.Plugins.PluginContext` parameter is enough for Alkahest to find and instantiate your plugin class. The `context` parameter provides functionality such as data center access and a list of server proxy (`Alkahest.Core.Net.Game.GameProxy`) objects, each corresponding to an official server. For example, on EU, you would get 4 objects - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each object.
 
 `Start` is invoked when the proxy server is starting. This is where a plugin should do its startup work; do not perform significant work in the constructor as a plugin will be instantiated even if it is disabled.
 
