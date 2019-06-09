@@ -51,12 +51,19 @@ namespace Alkahest.Plugins.SimpleTest
 
         static readonly Log _log = new Log(typeof(SimpleTestPlugin));
 
-        public void Start(PluginContext context, GameProxy[] proxies)
+        readonly PluginContext _context;
+
+        SimpleTestPlugin(PluginContext context)
+        {
+            _context = context;
+        }
+
+        public void Start()
         {
             _log.Basic("Simple test plugin started");
         }
 
-        public void Stop(PluginContext context, GameProxy[] proxies)
+        public void Stop()
         {
             _log.Basic("Simple test plugin stopped");
         }
@@ -64,11 +71,11 @@ namespace Alkahest.Plugins.SimpleTest
 }
 ```
 
-You do not need to register your plugin class anywhere; simply implementing `Alkahest.Core.Plugins.IPlugin` is enough for Alkahest to find and instantiate your plugin class. Note that if you add a constructor to your plugin class, it must have an empty parameter list.
+You do not need to register your plugin class anywhere; simply implementing `Alkahest.Core.Plugins.IPlugin` and adding a constructor taking an `Alkahest.Core.Plugins.PluginContext` parameter is enough for Alkahest to find and instantiate your plugin class. The `context` parameter provides functionality such as data center access and a list of server proxy (`Alkahest.Core.Net.Game.GameProxy`) instances, each corresponding to an official server. For example, on EU, you would get 4 instances - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance.
 
-`__Start__` is invoked when the proxy server is starting. The `context` parameter provides functionality such as data center access. The `proxies` parameter contains a list of proxy server instances corresponding to the official game servers. For example, on EU, you would get 4 instances - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance.
+`Start` is invoked when the proxy server is starting. This is where a plugin should do its startup work; do not perform significant work in the constructor as a plugin will be instantiated even if it is disabled.
 
-`__Stop__` is invoked when the proxy server is stopping. The parameters are the same as the ones passed to `__Start__`.
+`Stop` is invoked when the proxy server is stopping. Here, a plugin should clean up any resources it acquired in `Start`.
 
 The `_log` field is used for logging rather than sending messages directly to the console or a file. These objects should be instantiated on a per-class basis, not per-object, and so should be `private static readonly`.
 
