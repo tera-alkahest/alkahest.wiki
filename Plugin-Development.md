@@ -47,7 +47,7 @@ namespace Alkahest.Plugins.SimpleTest
 {
     public sealed class SimpleTestPlugin : IPlugin
     {
-        public string Name { get; } = "simple-test";
+        public string Name => "simple-test";
 
         static readonly Log _log = new Log(typeof(SimpleTestPlugin));
 
