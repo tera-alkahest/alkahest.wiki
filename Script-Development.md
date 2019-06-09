@@ -26,12 +26,12 @@ namespace Alkahest.Scripts.Example
 {
     public static class ExampleScript
     {
-        public static void __Start__(CSharpScriptContext context, GameProxy[] proxies)
+        public static void __Start__(CSharpScriptContext context)
         {
             context.Log.Basic("Started simple_test script");
         }
 
-        public static void __Stop__(CSharpScriptContext context, GameProxy[] proxies)
+        public static void __Stop__(CSharpScriptContext context)
         {
             context.Log.Basic("Stopped simple_test script");
         }
@@ -41,17 +41,20 @@ namespace Alkahest.Scripts.Example
 
 You can have as many other C# files as you need, nested arbitrarily in sub-directories. `Main.cs` is special, however, as Alkahest will look for a class containing the `__Start__` and `__Stop__` methods in this file only. So, every script package must have this file at the very least.
 
-`__Start__` is invoked when the proxy server is starting.
+`__Start__` is invoked when the proxy server is starting. This is where a script package should do its startup work such as loading configuration, registering packet handlers, adding commands, etc. The `context` parameter provides core functionality used by most script packages:
 
-The `context` parameter provides functionality such as data center access and logging via the `Data` and `Log` properties, respectively. Logging from script packages should always go through the context object rather than normal console I/O.
+* Access to a list of proxy server objects, one for each official server, via the `Proxies` property. Packet handlers can be registered on the `Processor` property of each.
+* Logging via the `Log` property (which should be used instead of normal console I/O).
+* Data center access via the `Data` property, which has full support for [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq).
+* Management of configuration data in a `config.json` file (initially created from `config.json.default`) via the `LoadConfiguration` and `SaveConfiguration` methods, with support for simple migration between versions.
+* Registration of in-game commands via the `AddCommand` and `RemoveCommand` methods. For example, a command registered as `foo` can be invoked as `/!foo` or `/@foo` in the game, and can optionally receive arguments which the handler can parse.
+* Displaying formatted/colored in-game system messages via the `Message` method.
 
-The `proxies` parameter contains a list of proxy server objects corresponding to the official game servers. For example, on EU, you would get 4 objects - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each instance.
-
-`__Stop__` is invoked when the proxy server is stopping. The parameters are the same as the ones passed to `__Start__`.
+`__Stop__` is invoked when the proxy server is stopping. Here, a script package should clean up any resources it acquired in `__Start__`.
 
 # Debugging
 
-If an exception occurs in a script package, whether during startup/shutdown or in a packet handler, Alkahest will catch it and print it to the log. This is usually enough to get an idea of what went wrong. In some cases, though, you may want to inspect the state of your code more closely with a debugger.
+If an exception occurs in a script package, whether during startup/shutdown or in a packet/command handler, Alkahest will catch it and print it to the log. This is usually enough to get an idea of what went wrong. In some cases, though, you may want to inspect the state of your code more closely with a debugger.
 
 To do this, simply attach a debugger (e.g. Visual Studio) to the Alkahest process. When Alkahest detects the presence of a debugger, it will let these exceptions bubble up so the debugger can catch them and suspend the process. You can also insert explicit calls to [`System.Diagnostics.Debugger.Break()`](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.debugger.break?view=netframework-4.7.2) in your code in order to break into the debugger.
 
