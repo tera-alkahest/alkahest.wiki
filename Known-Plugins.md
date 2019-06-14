@@ -1,4 +1,4 @@
-This is a list of all known Alkahest plugins.
+This is a list of all known Alkahest plugins. Plugins on this list must be compatible with the latest stable release of Alkahest.
 
 # Plugins
 
