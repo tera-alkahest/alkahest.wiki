@@ -4,7 +4,7 @@ C-like primitive types and `struct`s will be used on this page.
 
 * `bool` is equivalent to `uint8` but only allows the values `true` (`1`) and `false` (`0`).
 * Integers are little endian.
-* Floating point numbers are `binary32` and `binary64` for `float` and `double`, respectively.
+* `float` and `double` are `binary32` and `binary64`, respectively.
 * `offset` values are `uint16` indexes into a packet, including the header.
 * `string`s are written as `NUL`-terminated UTF-16LE.
 
