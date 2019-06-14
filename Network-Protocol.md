@@ -92,7 +92,7 @@ struct ObjectPointer
 
 So, `start` points to an `ObjectPointer`, which is immediately followed by the contents of the first element. The `next` pointer points to another `ObjectPointer`, which is immediately followed by the contents of the second element, and so on. This continues `count` times. The `next` value for the last element is `0`.
 
-Due to the way that arrays are serialized, in theory, it would be possible to spread the elements all over the place in a payload, in whatever way would make the most sense for compactness and locality. In practice, though, both the client and official servers do the obvious thing, which is to simply write the elements contiguously.
+Due to the way that arrays are serialized, in theory, it would be possible to spread the elements all over the place in a payload, in whatever way would make the most sense for compactness and locality. In practice, though, both the client and official servers do the obvious thing (with a few exceptions), which is to simply write the elements contiguously.
 
 ### Byte Arrays
 
