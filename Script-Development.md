@@ -46,7 +46,7 @@ You can have as many other C# files as you need, nested arbitrarily in sub-direc
 * Access to a list of proxy server objects, one for each official server, via the `Proxies` property. Packet handlers can be registered on the `Processor` property of each.
 * Logging via the `Log` property (which should be used instead of normal console I/O).
 * Data center access via the `Data` property, which has full support for [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq).
-* Management of configuration data in a `config.json` file (initially created from `config.json.default`) via the `LoadConfiguration` and `SaveConfiguration` methods, with support for simple migration between versions.
+* Management of configuration data in a `config.<region>.json` file (initially created from `config.json.default`) via the `LoadConfiguration` and `SaveConfiguration` methods, with support for simple migration between versions.
 * Registration of in-game commands via the `AddCommand` and `RemoveCommand` methods. For example, a command registered as `foo` can be invoked as `/!foo` or `/@foo` in the game, and can optionally receive arguments which the handler can parse.
 * Displaying formatted/colored in-game system messages via the `Message` method.
 
@@ -90,10 +90,11 @@ First, your script package must contain a `package.json` file. For the example a
 You will also want to add a `.gitignore` file looking like this:
 
 ```
+/config.*.json
 /manifest.json
 ```
 
-(Alkahest adds `manifest.json` to keep track of installed package files. You do not want this in Git.)
+(Alkahest adds `manifest.json` to keep track of installed package files. `config.<region>.json` files are created if your script package saves configuration data. You do not want these in Git.)
 
 You should also add `README.md` and `LICENSE.md` files for your script package. Which license you use is up to you, but I would recommend the [ISC License](https://spdx.org/licenses/ISC.html).
 
