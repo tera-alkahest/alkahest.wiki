@@ -4,7 +4,7 @@ This page describes the `.pkt` packet log format used by Alkahest. C-like primit
 * Integers are little endian.
 * `string`s are written as in TERA's protocol and file formats, i.e. `NUL`-terminated UTF-16LE.
 
-# Basic Structure
+# Overall Structure
 
 The overall structure can be described like this:
 
