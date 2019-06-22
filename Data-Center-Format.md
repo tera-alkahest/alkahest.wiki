@@ -12,11 +12,11 @@ Before reading, please understand that this page omits two key details:
 * The string normalization function.
 * The string hash function.
 
-These are not necessary for interpreting the format; they are only relevant if one wishes to construct or modify a data center file for consumption by TERA. As doing so would (unfortunately) enable a staggering amount of exploits, this page intentionally omits these. Of course, they can be found by reverse engineering `TERA.exe`, but this is beyond the average malicious actor's abilities, hence this decision.
+These are not necessary for interpreting the format; they are only relevant if one wishes to construct or modify a data center file for consumption by the game. As doing so would (unfortunately) enable a staggering amount of exploits, this page intentionally omits these. Of course, they can be found by reverse engineering `TERA.exe`, but this is beyond the average malicious actor's abilities, hence this decision.
 
 # Encryption & Compression
 
-The packed data center files shipped with TERA (`.dat`) are encrypted and compressed. Encryption is done with the Rijndael algorithm in CFB mode, using zero padding, and with block/key sizes both set to 128 bits. Note that the final block is often smaller than the block size and not correctly padded with zeros as it should be. Compression is done with the Deflate algorithm.
+The packed data center files shipped with the game (`.dat`) are encrypted and compressed. Encryption is done with the Rijndael algorithm in CFB mode, using zero padding, and with block/key sizes both set to 128 bits. Note that the final block is often smaller than the block size and not correctly padded with zeros as it should be. Compression is done with the Deflate algorithm.
 
 Encryption is applied after compression. So, a writer would compress the data first, then encrypt it. Conversely, a reader would decrypt the data first, then decompress it.
 
