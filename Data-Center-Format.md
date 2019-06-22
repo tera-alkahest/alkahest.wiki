@@ -1,6 +1,39 @@
-This page describes the `.dat` data center format used by TERA. C-like primitive types, `enum`s, and `struct`s will be used.
+This page describes the packed `.dat` data center format used by TERA, and the unpacked `.dec` format used by Alkahest and other third-party projects. C-like primitive types, `enum`s, and `struct`s will be used.
 
 * `bool` is equivalent to `uint8` but only allows the values `true` (`1`) and `false` (`0`).
 * Integers are little endian.
 * `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
 * `string`s are written as `NUL`-terminated UTF-16LE.
+
+# Omissions
+
+Before reading, please understand that this page omits two key details:
+
+* The string normalization function.
+* The string hash function.
+
+These are not necessary for interpreting the format; they are only relevant if one wishes to construct or modify a data center file for consumption by TERA. As doing so would (unfortunately) enable a staggering amount of exploits, this page intentionally omits these. Of course, they can be found by reverse engineering `TERA.exe`, but this is beyond the average malicious actor's abilities, hence this decision.
+
+# Encryption & Compression
+
+The packed data center files shipped with TERA (`.dat`) are encrypted and compressed. Encryption is done with the Rijndael algorithm in CFB mode, using zero padding, and with block/key sizes both set to 128 bits. Note that the final block is often smaller than the block size and not correctly padded with zeros as it should be. Compression is done with the Deflate algorithm.
+
+Encryption is applied after compression. So, a writer would compress the data first, then encrypt it. Conversely, a reader would decrypt the data first, then decompress it.
+
+After decryption, there's a small header of the form:
+
+```c
+struct DataCenterPackedHeader
+{
+    uint32 decompressed_size;
+    uint16 zlib_header;
+};
+```
+
+`decompressed_size` is the size of the data center file once inflated.
+
+`zlib_header` is a [zlib](https://tools.ietf.org/html/rfc1950) (§2.2) header. For packed data center files, it is always of the form `0x78 0x9c`, with all the facts that implies about the compression method.
+
+Immediately after this header, the compressed data follows.
+
+Unpacked data center files (`.dec`) used by Alkahest and other third-party projects simply contain the decrypted and decompressed data. The compression header above is stripped.
