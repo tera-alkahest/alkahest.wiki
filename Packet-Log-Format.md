@@ -32,7 +32,7 @@ struct PacketLogHeader
 
 `magic` shall be the bytes `0x54`, `0x50`, `0x50`, `0x4C`, which is the string `"TPPL"` (TERA Proxy Packet Log) encoded as ASCII.
 
-`compressed`, if non-zero, indicates that the rest of the file is compressed with the DEFLATE algorithm. It is recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression).
+`compressed`, if non-zero, indicates that the rest of the file is compressed with the Deflate algorithm. It is recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression).
 
 # Extended Header
 
