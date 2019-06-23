@@ -20,7 +20,7 @@ The packed data center files shipped with the game (`.dat`) are encrypted and co
 
 Encryption is applied after compression. So, a writer would compress the data first, then encrypt it. Conversely, a reader would decrypt the data first, then decompress it.
 
-After decryption, there's a small header of the form:
+After decryption, there is a small header of the form:
 
 ```c
 struct DataCenterPackedHeader
@@ -57,10 +57,12 @@ struct DataCenterFile
 
 # File Header
 
+A data center file starts with this header:
+
 ```c
 struct DataCenterHeader
 {
-    uint32 version;
+    uint32 file_version;
     int32 unknown1;
     int16 unknown2;
     int16 unknown3;
@@ -72,7 +74,15 @@ struct DataCenterHeader
 };
 ```
 
+`file_version` is currently `6`.
+
+`unknown1`, `unknown2`, `unknown3`, `unknown4`, `unknown5`, `unknown6`, and `unknown7` are all currently `0`. Some of them are actually offsets to more complex structures, but released data centers always have them zeroed.
+
+`client_version` is usually (but not always) the value sent in `C_CHECK_VERSION` by the client.
+
 # File Footer
+
+A data center file ends with this footer:
 
 ```c
 struct DataCenterFooter
@@ -80,3 +90,5 @@ struct DataCenterFooter
     int32 unknown1;
 };
 ```
+
+`unknown1` is currently `0`.
