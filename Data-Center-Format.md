@@ -37,3 +37,46 @@ struct DataCenterPackedHeader
 Immediately after this header, the compressed data follows.
 
 Unpacked data center files (`.dec`) used by Alkahest and other third-party projects simply contain the decrypted and decompressed data. The compression header above is stripped.
+
+# Overall Structure
+
+The overall structure can be described like this:
+
+```c
+struct DataCenterFile
+{
+    DataCenterHeader header;
+    DataCenterSimpleRegion<DataCenterExtension, false> extensions;
+    DataCenterSegmentedRegion<DataCenterAttribute> attributes;
+    DataCenterSegmentedRegion<DataCenterElement> elements;
+    DataCenterStringTable<1024> values;
+    DataCenterStringTable<512> names;
+    DataCenterFooter footer;
+};
+```
+
+# File Header
+
+```c
+struct DataCenterHeader
+{
+    uint32 version;
+    int32 unknown1;
+    int16 unknown2;
+    int16 unknown3;
+    uint32 client_version;
+    int32 unknown4;
+    int32 unknown5;
+    int32 unknown6;
+    int32 unknown7;
+};
+```
+
+# File Footer
+
+```c
+struct DataCenterFooter
+{
+    int32 unknown1;
+};
+```
