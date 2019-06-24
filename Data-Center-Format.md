@@ -95,3 +95,30 @@ struct DataCenterFooter
 
 # Regions
 
+Most of the data in data center files is arranged into regions, which may be segmented. The region structures used throughout the format are described here:
+
+```c
+struct DataCenterSimpleRegion<type T, bool off_by_one>
+{
+    uint32 count;
+    T elements[off_by_one ? count - 1 : count];
+};
+
+struct DataCenterSegmentedSimpleRegion<type T, uint32 count>
+{
+    DataCenterSimpleRegion<T, false> segments[count];
+};
+
+struct DataCenterRegion<type T>
+{
+    uint32 full_count;
+    uint32 used_count;
+    T elements[full_count];
+};
+
+struct DataCenterSegmentedRegion<type T>
+{
+    uint32 count;
+    DataCenterRegion<T> segments[count];
+};
+```
