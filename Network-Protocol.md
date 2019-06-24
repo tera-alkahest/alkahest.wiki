@@ -1,6 +1,6 @@
 TERA uses a custom network protocol built on top of TCP. It is a structured protocol that can be serialized and deserialized automatically based on uniform packet definitions; no special serialization logic is required for any fields.
 
-C++-like primitive types and `struct`s will be used on this page. 
+C/C++-like primitive types and `struct`s will be used on this page. 
 
 * `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
 * Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
