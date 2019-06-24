@@ -122,3 +122,11 @@ struct DataCenterSegmentedRegion<typename T>
     DataCenterRegion<T> segments[count];
 };
 ```
+
+## String Tables
+
+## Elements
+
+## Extensions
+
+## Attributes
