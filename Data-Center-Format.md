@@ -76,7 +76,7 @@ struct DataCenterHeader
 
 `file_version` is currently `6`.
 
-`unknown1`, `unknown2`, `unknown3`, `unknown4`, `unknown5`, `unknown6`, and `unknown7` are all currently `0`. Some of them are actually offsets to more complex structures, but released data centers always have them zeroed.
+`unknown1`, `unknown2`, `unknown3`, `unknown4`, `unknown5`, `unknown6`, and `unknown7` are all currently `0`. Some of them are actually part of more complex tree structures, but released data centers always have them zeroed.
 
 `client_version` is usually (but not always) the value sent in `C_CHECK_VERSION` by the client.
 
@@ -92,3 +92,6 @@ struct DataCenterFooter
 ```
 
 `unknown1` is currently `0`.
+
+# Regions
+
