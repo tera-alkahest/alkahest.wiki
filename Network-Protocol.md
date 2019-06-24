@@ -12,7 +12,7 @@ C++-like primitive types and `struct`s will be used on this page.
 
 A packet starts with a simple header:
 
-```c
+```cpp
 struct PacketHeader
 {
     uint16_t length;
@@ -28,7 +28,7 @@ struct PacketHeader
 
 The packet body consists of a series of fields. Some examples:
 
-```c
+```cpp
 struct CJoinPrivateChannelPacket
 {
     PacketHeader header;
@@ -59,7 +59,7 @@ When there are multiple complex fields in an object, they are written at the end
 
 String pointers are represented as follows:
 
-```c
+```cpp
 struct StringPointer
 {
     offset_t start;
@@ -72,7 +72,7 @@ When writing the string contents, the 16-bit characters are written contiguously
 
 Object array pointers are represented as follows:
 
-```c
+```cpp
 struct ObjectArrayPointer
 {
     uint16_t count;
@@ -82,7 +82,7 @@ struct ObjectArrayPointer
 
 Each element within the array has an object pointer that links to the next element:
 
-```c
+```cpp
 struct ObjectPointer
 {
     offset_t here;
@@ -98,7 +98,7 @@ Due to the way that arrays are serialized, in theory, it would be possible to sp
 
 Byte array pointers are represented as follows:
 
-```c
+```cpp
 struct ByteArrayPointer
 {
     offset_t start;
