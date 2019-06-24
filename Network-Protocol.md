@@ -1,11 +1,11 @@
 TERA uses a custom network protocol built on top of TCP. It is a structured protocol that can be serialized and deserialized automatically based on uniform packet definitions; no special serialization logic is required for any fields.
 
-C-like primitive types and `struct`s will be used on this page. 
+C++-like primitive types and `struct`s will be used on this page. 
 
-* `bool` is equivalent to `uint8` but only allows the values `true` (`1`) and `false` (`0`).
-* Integers (`uint8`, `int8`, `uint16`, `int16`, etc) are little endian.
+* `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
+* Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
 * `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
-* `offset` values are `uint16` indexes into a packet, including the header.
+* `offset_t` values are `uint16_t` indexes into a packet, including the header.
 * `string`s are written as `NUL`-terminated UTF-16LE.
 
 # Packet Header
@@ -15,8 +15,8 @@ A packet starts with a simple header:
 ```c
 struct PacketHeader
 {
-    uint16 length;
-    uint16 code;
+    uint16_t length;
+    uint16_t code;
 };
 ```
 
@@ -33,17 +33,17 @@ struct CJoinPrivateChannelPacket
 {
     PacketHeader header;
     string channel_name;
-    uint16 password;
+    uint16_t password;
 };
 
 struct CEditPrivateChannelPacket
 {
     struct
     {
-        uint32 player_id;
+        uint32_t player_id;
     } members[];
     string channel_name;
-    uint16 password;
+    uint16_t password;
 };
 ```
 
@@ -51,7 +51,7 @@ Fields are written in the order that they are declared. However, complex fields 
 
 ## Complex Types
 
-Complex types are written after all primitive types in the current 'object' (be that the root packet body, or an object nested arbitrarily within arrays). At the place where the complex field appears, an `offset` value is written pointing to where the actual data for the field is written in the payload. For object arrays and byte arrays, this value is accompanied by a `uint16` value representing the number of elements in the array.
+Complex types are written after all primitive types in the current 'object' (be that the root packet body, or an object nested arbitrarily within arrays). At the place where the complex field appears, an `offset_t` value is written pointing to where the actual data for the field is written in the payload. For object arrays and byte arrays, this value is accompanied by a `uint16_t` value representing the number of elements in the array.
 
 When there are multiple complex fields in an object, they are written at the end of the object in the order that they appear in the structure. For example, in `CEditPrivateChannelPacket`, the contents of the `members` array are written after `password`, and the `channel_name` string contents after that.
 
@@ -62,7 +62,7 @@ String pointers are represented as follows:
 ```c
 struct StringPointer
 {
-    offset start;
+    offset_t start;
 };
 ```
 
@@ -75,8 +75,8 @@ Object array pointers are represented as follows:
 ```c
 struct ObjectArrayPointer
 {
-    uint16 count;
-    offset start;
+    uint16_t count;
+    offset_t start;
 };
 ```
 
@@ -85,8 +85,8 @@ Each element within the array has an object pointer that links to the next eleme
 ```c
 struct ObjectPointer
 {
-    offset here;
-    offset next;
+    offset_t here;
+    offset_t next;
 };
 ```
 
@@ -101,8 +101,8 @@ Byte array pointers are represented as follows:
 ```c
 struct ByteArrayPointer
 {
-    offset start;
-    uint16 count;
+    offset_t start;
+    uint16_t count;
 };
 ```
 
