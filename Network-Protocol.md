@@ -47,7 +47,7 @@ struct CEditPrivateChannelPacket
 };
 ```
 
-Fields are written in the order that they are declared. However, complex fields (strings, object arrays, and byte arrays) are written as `offset` values that point to the actual data elsewhere in the payload. Primitive types such as integers, floating point numbers, and Boolean values are written in the obvious way as they appear.
+Fields are written in the order that they are declared. However, complex fields (strings, object arrays, and byte arrays) are written as `offset_t` values that point to the actual data elsewhere in the payload. Primitive types such as integers, floating point numbers, and Boolean values are written in the obvious way as they appear.
 
 ## Complex Types
 
