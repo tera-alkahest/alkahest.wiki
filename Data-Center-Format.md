@@ -1,7 +1,7 @@
 This page describes the packed `.dat` data center format used by TERA, and the unpacked `.dec` format used by Alkahest and other third-party projects. C-like primitive types, `enum`s, and `struct`s will be used.
 
-* `bool` is equivalent to `uint8` but only allows the values `true` (`1`) and `false` (`0`).
-* Integers (`uint8`, `int8`, `uint16`, `int16`, etc) are little endian.
+* `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
+* Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
 * `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
 * `string`s are written as `NUL`-terminated UTF-16LE.
 
@@ -22,11 +22,11 @@ Encryption is applied after compression. So, a writer would compress the data fi
 
 After decryption, there is a small header of the form:
 
-```c
+```cpp
 struct DataCenterPackedHeader
 {
-    uint32 decompressed_size;
-    uint16 zlib_header;
+    uint32_t decompressed_size;
+    uint16_t zlib_header;
 };
 ```
 
@@ -42,7 +42,7 @@ Unpacked data center files (`.dec`) used by Alkahest and other third-party proje
 
 The overall structure can be described like this:
 
-```c
+```cpp
 struct DataCenterFile
 {
     DataCenterHeader header;
@@ -59,18 +59,18 @@ struct DataCenterFile
 
 A data center file starts with this header:
 
-```c
+```cpp
 struct DataCenterHeader
 {
-    uint32 file_version;
-    int32 unknown1;
-    int16 unknown2;
-    int16 unknown3;
-    uint32 client_version;
-    int32 unknown4;
-    int32 unknown5;
-    int32 unknown6;
-    int32 unknown7;
+    uint32_t file_version;
+    int32_t unknown1;
+    int16_t unknown2;
+    int16_t unknown3;
+    uint32_t client_version;
+    int32_t unknown4;
+    int32_t unknown5;
+    int32_t unknown6;
+    int32_t unknown7;
 };
 ```
 
@@ -84,10 +84,10 @@ struct DataCenterHeader
 
 A data center file ends with this footer:
 
-```c
+```cpp
 struct DataCenterFooter
 {
-    int32 unknown1;
+    int32_t unknown1;
 };
 ```
 
@@ -97,28 +97,28 @@ struct DataCenterFooter
 
 Most of the data in data center files is arranged into regions, which may be segmented. The region structures used throughout the format are described here:
 
-```c
-struct DataCenterSimpleRegion<type T, bool off_by_one>
+```cpp
+struct DataCenterSimpleRegion<typename T, bool off_by_one>
 {
-    uint32 count;
+    uint32_t count;
     T elements[off_by_one ? count - 1 : count];
 };
 
-struct DataCenterSegmentedSimpleRegion<type T, uint32 count>
+struct DataCenterSegmentedSimpleRegion<typename T, uint32 count>
 {
     DataCenterSimpleRegion<T, false> segments[count];
 };
 
-struct DataCenterRegion<type T>
+struct DataCenterRegion<typename T>
 {
-    uint32 full_count;
-    uint32 used_count;
+    uint32_t full_count;
+    uint32_t used_count;
     T elements[full_count];
 };
 
-struct DataCenterSegmentedRegion<type T>
+struct DataCenterSegmentedRegion<typename T>
 {
-    uint32 count;
+    uint32_t count;
     DataCenterRegion<T> segments[count];
 };
 ```
