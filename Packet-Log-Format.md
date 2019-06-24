@@ -1,7 +1,7 @@
-This page describes the `.pkt` packet log format used by Alkahest. C-like primitive types, `enum`s, and `struct`s will be used.
+This page describes the `.pkt` packet log format used by Alkahest. C/C++-like primitive types, `enum`s, and `struct`s will be used.
 
-* `bool` is equivalent to `uint8` but only allows the values `true` (`1`) and `false` (`0`).
-* Integers (`uint8`, `int8`, `uint16`, `int16`, etc) are little endian.
+* `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
+* Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
 * `string`s are written as in TERA's protocol and file formats, i.e. `NUL`-terminated UTF-16LE.
 
 # Overall Structure
@@ -25,8 +25,8 @@ A packet log file starts with this initial header:
 ```c
 struct PacketLogHeader
 {
-    uint8 magic[4];
-    uint8 compressed;
+    uint8_t magic[4];
+    uint8_t compressed;
 };
 ```
 
@@ -41,9 +41,9 @@ After the basic file header, extended information needed to understand the rest 
 ```c
 struct PacketLogExtendedHeader
 {
-    uint32 file_version;
+    uint32_t file_version;
     PacketLogRegion region;
-    uint32 client_version;
+    uint32_t client_version;
 };
 ```
 
@@ -52,7 +52,7 @@ struct PacketLogExtendedHeader
 Valid `region` values are as follows:
 
 ```c
-enum PacketLogRegion : uint8
+enum PacketLogRegion : uint8_t
 {
     PACKET_LOG_DE = 0,
     PACKET_LOG_FR = 1,
@@ -78,7 +78,7 @@ Following the extended header is the server list:
 ```c
 struct PacketLogServerList
 {
-    uint32 count;
+    uint32_t count;
     PacketLogServer list[count];
 };
 ```
@@ -88,13 +88,13 @@ Each server entry is encoded as such:
 ```c
 struct PacketLogServer
 {
-    int32 id;
+    int32_t id;
     string name;
     bool ipv6;
-    uint8 real_ip[ipv6 ? 16 : 4];
-    uint16 real_port;
-    uint8 proxy_ip[ipv6 ? 16 : 4];
-    uint16 proxy_port;
+    uint8_t real_ip[ipv6 ? 16 : 4];
+    uint16_t real_port;
+    uint8_t proxy_ip[ipv6 ? 16 : 4];
+    uint16_t proxy_port;
 };
 ```
 
@@ -111,12 +111,12 @@ The rest of the file is a series of packet entries until EOF is reached:
 ```c
 struct PacketLogEntry
 {
-    uint64 timestamp;
-    int32 server_id;
+    uint64_t timestamp;
+    int32_t server_id;
     PacketLogDirection direction;
-    uint16 code;
-    uint16 length;
-    uint8 payload[length];
+    uint16_t code;
+    uint16_t length;
+    uint8_t payload[length];
 };
 ```
 
