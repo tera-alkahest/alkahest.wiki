@@ -123,10 +123,84 @@ struct DataCenterSegmentedRegion<typename T>
 };
 ```
 
-## String Tables
+A `DataCenterSegmentedSimpleRegion` is mostly the same as a `DataCenterSegmentedRegion`, with the main difference being that it has a static amount of segments.
 
-## Elements
+Addresses are frequently used to refer to elements within both types of segmented regions:
 
-## Extensions
+```cpp
+struct DataCenterAddress
+{
+    uint16_t segment_index;
+    uint16_t element_index;
+};
+```
 
-## Attributes
+Here, `segment_index` is a zero-based index into the `segments` array, while `element_index` is a zero-based index into the `elements` array.
+
+# String Tables
+
+```cpp
+struct DataCenterString
+{
+    uint32_t hash;
+    uint32_t length;
+    uint32_t index;
+    DataCenterAddress address;
+};
+
+struct DataCenterStringTable<uint32 count>
+{
+    DataCenterSegmentedRegion<char16_t> data;
+    DataCenterSegmentedSimpleRegion<DataCenterString, count> table;
+    DataCenterSimpleRegion<DataCenterAddress, true> addresses;
+};
+```
+
+# Elements
+
+```cpp
+struct DataCenterElement
+{
+    uint16_t name_index;
+    uint8_t extension_index : 4;
+    uint16_t extension_flags : 12;
+    uint16_t attribute_count;
+    uint16_t child_count;
+    DataCenterAddress attribute_address;
+    DataCenterAddress child_address;
+};
+```
+
+`extension_index` is a zero-based index into the `extensions` region.
+
+`extension_flags` is currently `0`.
+
+# Extensions
+
+```cpp
+struct DataCenterExtension
+{
+    int32_t unknown1;
+    int32_t unknown2;
+};
+```
+
+The exact meaning of this region is currently unknown.
+
+# Attributes
+
+```cpp
+struct DataCenterAttribute
+{
+    uint16_t name_index;
+    uint8_t type_code : 2;
+    uint16_t extended_code : 14;
+    union
+    {
+        int32_t i;
+        bool b;
+        float f;
+        DataCenterAddress a;
+    } value;
+};
+```
