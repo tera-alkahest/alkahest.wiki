@@ -1,12 +1,12 @@
 TERA uses a custom network protocol built on top of TCP. It is a structured protocol that can be serialized and deserialized automatically based on uniform packet definitions; no special serialization logic is required for any fields.
 
-C/C++-like primitive types and `struct`s will be used on this page. 
-
+* C/C++-like primitive types, `enum`s, `struct`s, and `union`s will be used.
 * `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
 * Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
-* `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
 * `offset_t` values are `uint16_t` indexes into a packet, including the header.
+* `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
 * `string`s are written as `NUL`-terminated UTF-16LE.
+* Fields are laid out in the declared order with no implied padding anywhere (except as needed in `union`s).
 
 # Packet Header
 
