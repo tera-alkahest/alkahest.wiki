@@ -1,8 +1,11 @@
-This page describes the `.pkt` packet log format used by Alkahest. C/C++-like primitive types, `enum`s, and `struct`s will be used.
+This page describes the `.pkt` packet log format used by Alkahest.
 
+* C/C++-like primitive types, `enum`s, `struct`s, and `union`s will be used.
 * `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
 * Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
-* `string`s are written as in TERA's protocol and file formats, i.e. `NUL`-terminated UTF-16LE.
+* `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
+* `string`s are written as `NUL`-terminated UTF-16LE.
+* Fields are laid out in the declared order with no implied padding anywhere (except as needed in `union`s).
 
 # Overall Structure
 
