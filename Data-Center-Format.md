@@ -1,6 +1,6 @@
 This page describes the packed `.dat` data center format used by TERA, and the unpacked `.dec` format used by Alkahest and other third-party projects.
 
-* C++-like primitive types, `enum`s, `struct`s, and `union`s will be used.
+* C/C++-like primitive types, `enum`s, `struct`s, and `union`s will be used.
 * `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
 * Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
 * `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
