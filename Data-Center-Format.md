@@ -135,7 +135,7 @@ struct DataCenterAddress
 };
 ```
 
-Here, `segment_index` is a zero-based index into the `segments` array, while `element_index` is a zero-based index into the `elements` array.
+Here, `segment_index` is a zero-based index into the `segments` array of the segmented region, while `element_index` is a zero-based index into the `elements` array of the segment.
 
 # String Tables
 
