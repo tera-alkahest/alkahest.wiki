@@ -194,7 +194,11 @@ struct DataCenterAttribute
 {
     uint16_t name_index;
     uint8_t type_code : 2;
-    uint16_t extended_code : 14;
+    union
+    {
+        bool is_boolean;
+        uint16_t value_hash : 14;
+    } extended_code;
     union
     {
         int32_t i;
