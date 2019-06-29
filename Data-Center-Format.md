@@ -32,7 +32,7 @@ struct DataCenterPackedHeader
 
 `decompressed_size` is the size of the data center file once inflated.
 
-`zlib_header` is a [zlib](https://tools.ietf.org/html/rfc1950) (§2.2) header. For packed data center files, it is always of the form `0x78 0x9c`, with all the facts that this implies about the compression method.
+`zlib_header` is a [zlib](https://tools.ietf.org/html/rfc1950) (§2.2) header. For packed data center files, it is always of the form `0x9c78`, with all the facts that this implies about the compression method.
 
 Immediately after this header, the compressed data follows.
 
