@@ -11,7 +11,7 @@ This page describes the `.pkt` packet log format used by Alkahest.
 
 The overall structure can be described like this:
 
-```c
+```cpp
 struct PacketLogFile
 {
     PacketLogHeader header;
@@ -27,7 +27,7 @@ struct PacketLogFile
 
 A packet log file starts with this initial header:
 
-```c
+```cpp
 struct PacketLogHeader
 {
     uint8_t magic[4];
@@ -43,7 +43,7 @@ struct PacketLogHeader
 
 Valid `region` values are as follows:
 
-```c
+```cpp
 enum PacketLogRegion : uint8_t
 {
     PACKET_LOG_REGION_DE = 0,
@@ -67,7 +67,7 @@ enum PacketLogRegion : uint8_t
 
 Following the extended header is the server list:
 
-```c
+```cpp
 struct PacketLogServerList
 {
     uint32_t count;
@@ -77,7 +77,7 @@ struct PacketLogServerList
 
 Each server entry is encoded as such:
 
-```c
+```cpp
 struct PacketLogServer
 {
     int32_t id;
@@ -100,7 +100,7 @@ Currently, `ipv6` is always `false`.
 
 The rest of the file is a series of packet entries until EOF is reached:
 
-```c
+```cpp
 struct PacketLogEntry
 {
     uint64_t timestamp;
@@ -118,7 +118,7 @@ struct PacketLogEntry
 
 Valid `direction` values are as follows:
 
-```c
+```cpp
 enum PacketLogDirection : uint8
 {
     PACKET_LOG_DIRECTION_C2S = 0,
