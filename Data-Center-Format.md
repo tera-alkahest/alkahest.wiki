@@ -58,7 +58,7 @@ All data immediately following this header is compressed with the Deflate algori
 
 `zlib_header` is a [zlib](https://tools.ietf.org/html/rfc1950) (§2.2) header. For packed data center files, it is always of the form `0x9c78`, with all the facts that this implies about the compression method.
 
-Unpacked data center files (`.dec`) used by Alkahest and other third-party projects simply contain the decrypted and decompressed data. The `packed_header` field is stripped.
+Unpacked data center files (`.dec`) used by Alkahest and other third-party projects simply contain the decrypted and decompressed data; `packed_header` is stripped.
 
 # File Header
 
