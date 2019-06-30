@@ -16,11 +16,31 @@ Before reading, please understand that this page omits two key details:
 
 These are not necessary for interpreting the format; they are only relevant if one wishes to construct or modify a data center file for consumption by the game. As doing so would (unfortunately) enable a staggering amount of exploits, this page intentionally omits these. Of course, they can be found by reverse engineering `TERA.exe`, but this is beyond the average malicious actor's abilities, hence this decision.
 
-# Encryption & Compression
+# Encryption
 
-The packed data center files shipped with the game (`.dat`) are encrypted and compressed. Encryption is done with the Rijndael algorithm in CFB mode, using zero padding, and with block/key sizes both set to 128 bits. Note that the final block is often smaller than the block size and not correctly padded with zeros as it should be. Compression is done with the Deflate algorithm.
+The packed data center files shipped with the game (`.dat`) are encrypted. Encryption is done with the Rijndael algorithm in CFB mode, using zero padding, and with block/key sizes both set to 128 bits. Note that the final block is often smaller than the block size and not correctly padded with zeros as it should be.
 
-Encryption is applied after compression. So, a writer would compress the data first, then encrypt it. Conversely, a reader would decrypt the data first, then decompress it.
+The encryption key and initialization vector [can be found in `TERA.exe`](https://github.com/tera-alkahest/alkahest/blob/master/Alkahest/Scanner/DataCenterScanner.cs). They are usually freshly generated for each game build.
+
+# Overall Structure
+
+The overall structure can be described like this:
+
+```cpp
+struct DataCenterFile
+{
+    DataCenterPackedHeader packed_header;
+    DataCenterHeader header;
+    DataCenterSimpleRegion<DataCenterExtension, false> extensions;
+    DataCenterSegmentedRegion<DataCenterAttribute> attributes;
+    DataCenterSegmentedRegion<DataCenterElement> elements;
+    DataCenterStringTable<1024> values;
+    DataCenterStringTable<512> names;
+    DataCenterFooter footer;
+};
+```
+
+# Packed Header
 
 After decryption, there is a small header of the form:
 
@@ -32,30 +52,13 @@ struct DataCenterPackedHeader
 };
 ```
 
+All data immediately following this header is compressed with the Deflate algorithm.
+
 `decompressed_size` is the size of the data center file once inflated.
 
 `zlib_header` is a [zlib](https://tools.ietf.org/html/rfc1950) (§2.2) header. For packed data center files, it is always of the form `0x9c78`, with all the facts that this implies about the compression method.
 
-Immediately after this header, the compressed data follows.
-
-Unpacked data center files (`.dec`) used by Alkahest and other third-party projects simply contain the decrypted and decompressed data. The compression header above is stripped.
-
-# Overall Structure
-
-The overall structure can be described like this:
-
-```cpp
-struct DataCenterFile
-{
-    DataCenterHeader header;
-    DataCenterSimpleRegion<DataCenterExtension, false> extensions;
-    DataCenterSegmentedRegion<DataCenterAttribute> attributes;
-    DataCenterSegmentedRegion<DataCenterElement> elements;
-    DataCenterStringTable<1024> values;
-    DataCenterStringTable<512> names;
-    DataCenterFooter footer;
-};
-```
+Unpacked data center files (`.dec`) used by Alkahest and other third-party projects simply contain the decrypted and decompressed data. The `packed_header` field is stripped.
 
 # File Header
 
