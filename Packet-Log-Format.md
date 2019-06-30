@@ -15,11 +15,13 @@ The overall structure can be described like this:
 struct PacketLogFile
 {
     PacketLogHeader header;
-    PacketLogExtendedHeader ex_header;
-    PacketLogServerList server_list;
+    PacketLogServerList servers;
+    uint8_t compressed;
     PacketLogEntry entries[];
 };
 ```
+
+`compressed`, if non-zero, indicates that the rest of the file (i.e. all the packet entries after the field) are compressed with the Deflate algorithm. It is recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression).
 
 # File Header
 
@@ -29,48 +31,35 @@ A packet log file starts with this initial header:
 struct PacketLogHeader
 {
     uint8_t magic[4];
-    uint8_t compressed;
-};
-```
-
-`magic` shall be the bytes `0x54`, `0x50`, `0x50`, `0x4C`, which is the string `"TPPL"` (TERA Proxy Packet Log) encoded as ASCII.
-
-`compressed`, if non-zero, indicates that the rest of the file is compressed with the Deflate algorithm. It is recommended, although not required, that `compressed` is used to indicate the compression level used when writing the file; that is, it should be a value from `0` (no compression) to `9` (best compression).
-
-# Extended Header
-
-After the basic file header, extended information needed to understand the rest of the file follows:
-
-```c
-struct PacketLogExtendedHeader
-{
     uint32_t file_version;
     PacketLogRegion region;
     uint32_t client_version;
 };
 ```
 
-`file_version` is currently `0`.
+`magic` shall be the bytes `0x54`, `0x50`, `0x50`, `0x4C`, which is the string `"TPPL"` (TERA Proxy Packet Log) encoded as ASCII.
+
+`file_version` is currently `1`.
 
 Valid `region` values are as follows:
 
 ```c
 enum PacketLogRegion : uint8_t
 {
-    PACKET_LOG_DE = 0,
-    PACKET_LOG_FR = 1,
-    PACKET_LOG_JP = 2,
-    PACKET_LOG_KR = 3,
-    PACKET_LOG_NA = 4,
-    PACKET_LOG_RU = 5,
-    PACKET_LOG_SE = 6,
-    PACKET_LOG_TH = 7,
-    PACKET_LOG_TW = 8,
-    PACKET_LOG_UK = 9,
+    PACKET_LOG_REGION_DE = 0,
+    PACKET_LOG_REGION_FR = 1,
+    PACKET_LOG_REGION_JP = 2,
+    PACKET_LOG_REGION_KR = 3,
+    PACKET_LOG_REGION_NA = 4,
+    PACKET_LOG_REGION_RU = 5,
+    PACKET_LOG_REGION_SE = 6,
+    PACKET_LOG_REGION_TH = 7,
+    PACKET_LOG_REGION_TW = 8,
+    PACKET_LOG_REGION_UK = 9,
 };
 ```
 
-`PACKET_LOG_DE` and `PACKET_LOG_FR` are only separate regions in the sense that they use different SLS addresses than `PACKET_LOG_UK`. A writer is allowed to just use `PACKET_LOG_UK` instead of differentiating between these three.
+`PACKET_LOG_REGION_DE` and `PACKET_LOG_REGION_FR` are only separate regions in the sense that they use different SLS addresses than `PACKET_LOG_REGION_UK`. A writer is allowed to just use `PACKET_LOG_REGION_UK` instead of differentiating between these three.
 
 `client_version` is used to indicate which set of opcodes and packet definitions to use when processing the packet log. It might be `311383` or `313577`, for example.
 
@@ -82,7 +71,7 @@ Following the extended header is the server list:
 struct PacketLogServerList
 {
     uint32_t count;
-    PacketLogServer list[count];
+    PacketLogServer entries[count];
 };
 ```
 
@@ -132,8 +121,8 @@ Valid `direction` values are as follows:
 ```c
 enum PacketLogDirection : uint8
 {
-    PACKET_LOG_C2S = 0,
-    PACKET_LOG_S2C = 1,
+    PACKET_LOG_DIRECTION_C2S = 0,
+    PACKET_LOG_DIRECTION_S2C = 1,
 };
 ```
 
