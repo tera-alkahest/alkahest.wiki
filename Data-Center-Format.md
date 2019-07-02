@@ -4,6 +4,7 @@ This page describes the packed `.dat` data center format used by TERA, and the u
 * `bool` is equivalent to `uint8_t` but only allows the values `true` (`1`) and `false` (`0`).
 * Integers (`uint8_t`, `int8_t`, `uint16_t`, `int16_t`, etc) are little endian.
 * `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
+* Characters (e.g. `char16_t`) are little endian.
 * `string`s are written as `NUL`-terminated UTF-16LE.
 * Fields are laid out in the declared order with no implied padding anywhere.
 
