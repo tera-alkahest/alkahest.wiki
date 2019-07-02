@@ -6,7 +6,7 @@ TERA uses a custom network protocol built on top of TCP. It is a structured prot
 * `offset_t` values are `uint16_t` indexes into a packet, including the header.
 * `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
 * `string`s are written as `NUL`-terminated UTF-16LE.
-* Fields are laid out in the declared order with no implied padding anywhere (except as needed in `union`s).
+* Fields are laid out in the declared order with no implied padding anywhere.
 
 # Packet Header
 
