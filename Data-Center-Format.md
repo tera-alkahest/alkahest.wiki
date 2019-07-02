@@ -145,6 +145,19 @@ Here, `segment_index` is a zero-based index into the `segments` array of the seg
 
 # String Tables
 
+All strings, whether they are names or values, are arranged into string tables, which are effectively used as hash tables by the game. A string table has the form:
+
+```cpp
+struct DataCenterStringTable<uint32 count>
+{
+    DataCenterSegmentedRegion<char16_t> data;
+    DataCenterSegmentedSimpleRegion<DataCenterString, count> table;
+    DataCenterSimpleRegion<DataCenterAddress, true> addresses;
+};
+```
+
+A string entry in the `table` region looks like this:
+
 ```cpp
 struct DataCenterString
 {
@@ -153,14 +166,17 @@ struct DataCenterString
     uint32_t index;
     DataCenterAddress address;
 };
-
-struct DataCenterStringTable<uint32 count>
-{
-    DataCenterSegmentedRegion<char16_t> data;
-    DataCenterSegmentedSimpleRegion<DataCenterString, count> table;
-    DataCenterSimpleRegion<DataCenterAddress, true> addresses;
-};
 ```
+
+`hash` is a hash code for the string. In a typical data center file, there is only a very tiny amount of hash collisions.
+
+`length` is the length of the string in terms of UTF-16LE code units, including the `NUL` character.
+
+`index` is a one-based index into the string table's `addresses` region. The address at this index must match the `address` field exactly.
+
+`address` is an address into the string table's `data` region. This address points to the actual string data. All strings are `NUL`-terminated. The string read from this address must have the same length as the `length` field.
+
+It is important that a string entry is placed in the correct `table` segment based on its `hash` field. The segment is given by the expression `(hash ^ hash >> 16) % count` where `count` is the static size of the `table` region. Further, entries in a segment must be sorted by their hash code in ascending order.
 
 # Elements
 
