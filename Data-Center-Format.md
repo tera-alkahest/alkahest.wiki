@@ -176,7 +176,7 @@ struct DataCenterString
 
 `address` is an address into the string table's `data` region. This address points to the actual string data. All strings are `NUL`-terminated. The string read from this address must have the same length as the `length` field.
 
-It is important that a string entry is placed in the correct `table` segment based on its `hash` field. The segment is given by the expression `(hash ^ hash >> 16) % count` where `count` is the static size of the `table` region. Further, entries in a segment must be sorted by their hash code in ascending order.
+It is important that a string entry is placed in the correct `table` segment based on its `hash` field. The segment index is given by the expression `(hash ^ hash >> 16) % count` where `count` is the static size of the `table` region. Further, entries in a segment must be sorted by their hash code in ascending order.
 
 # Elements
 
