@@ -6,6 +6,7 @@ This page describes the packed `.dat` data center format used by TERA, and the u
 * `float` and `double` are IEEE 754 `binary32` and `binary64`, respectively.
 * `string`s are written as `NUL`-terminated UTF-16LE.
 * Fields are laid out in the declared order with no implied padding anywhere.
+
 # Omissions
 
 Before reading, please understand that this page omits two key details:
