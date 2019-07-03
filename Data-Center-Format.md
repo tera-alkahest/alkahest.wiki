@@ -186,8 +186,8 @@ The actual interesting data in a data center file is stored as a sort of tree st
 struct DataCenterElement
 {
     uint16_t name_index;
-    uint8_t extension_index : 4;
-    uint16_t extension_flags : 12;
+    uint8_t extension_flags : 4;
+    uint16_t extension_index : 12;
     uint16_t attribute_count;
     uint16_t child_count;
     DataCenterAddress attribute_address;
