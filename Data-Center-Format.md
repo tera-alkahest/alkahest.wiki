@@ -141,7 +141,7 @@ struct DataCenterAddress
 };
 ```
 
-Here, `segment_index` is a zero-based index into the `segments` array of the segmented region, while `element_index` is a zero-based index into the `elements` array of the segment. Addresses are typically written as `segment_index:element_index` in textual form.
+Here, `segment_index` is a zero-based index into the `segments` array of the segmented region, while `element_index` is a zero-based index into the `elements` array of the segment. Addresses are typically written as `segment_index:element_index` in textual form. The special address `65535:65535` is used to indicate the absence of an actual address, and thus will never be used when a real lookup is intended.
 
 # String Tables
 
@@ -219,7 +219,7 @@ struct DataCenterExtension
 };
 ```
 
-The exact meaning of this region is currently unknown.
+The exact meaning of this region is currently unknown, but it appears to be used to impart some special meaning or functionality on well-known elements.
 
 # Attributes
 
