@@ -223,11 +223,13 @@ The exact meaning of this region is currently unknown, but it appears to be used
 
 # Attributes
 
+Each element in the data tree has zero or more attributes, which are name/value pairs. They are of the form:
+
 ```cpp
 struct DataCenterAttribute
 {
     uint16_t name_index;
-    uint8_t type_code : 2;
+    DataCenterTypeCode type_code : 2;
     union
     {
         bool is_boolean;
@@ -242,3 +244,20 @@ struct DataCenterAttribute
     } value;
 };
 ```
+
+`name_index` is a one-based index into the `addresses` region of the `names` table.
+
+`type_code` specifies the kind of value the attribute holds. Valid values are as follows:
+
+```cpp
+enum DataCenterTypeCode : uint8_t
+{
+    DATA_CENTER_TYPE_CODE_INT = 1,
+    DATA_CENTER_TYPE_CODE_FLOAT = 2,
+    DATA_CENTER_TYPE_CODE_STRING = 3,
+};
+```
+
+`extended_code` specifies extra information based on the value of `type_code`. If `type_code` is `DATA_CENTER_TYPE_CODE_INT`, then the `is_boolean` field indicates whether the attribute's value is constrained to `1` (`true`) and `0` (`false`). If `type_code` is `DATA_CENTER_TYPE_CODE_STRING`, then the `value_hash` field is set.
+
+`value` holds the attribute value and is interpreted according to `type_code` and `extended_code`. In the case of `DATA_CENTER_TYPE_CODE_STRING`, the `a` field holds an address into the `data` region of the `values` table. For other type codes, the value is written directly.
