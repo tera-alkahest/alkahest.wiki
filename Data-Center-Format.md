@@ -180,6 +180,8 @@ It is important that a string entry is placed in the correct `table` segment bas
 
 # Elements
 
+The actual interesting data in a data center file is stored as a sort of tree structure, similar to XML. Each element is of the form:
+
 ```cpp
 struct DataCenterElement
 {
@@ -193,19 +195,19 @@ struct DataCenterElement
 };
 ```
 
-`name_index` is a one-based index into the `addresses` region of the `names` table. If this value is `0`, it indicates that this element has no name or associated data of any kind, and should be disregarded; in this case, all other integer fields will be `0`, and address fields `0:0`.
+`name_index` is a one-based index into the `addresses` region of the `names` table. If this value is `0`, it indicates that this element has no name or associated data of any kind, and should be disregarded; in this case, all other integer fields of the element will be `0`.
 
 `extension_index` is a zero-based index into the `extensions` region.
 
 `extension_flags` is currently `0`.
 
-`attribute_count` and `child_count` indicate how many attributes and child elements should be read for this element, respectively. If a count field is `0`, then the corresponding address field is `0:0`.
+`attribute_count` and `child_count` indicate how many attributes and child elements should be read for this element, respectively. If a count field is `0`, then the corresponding address field is `65535:65535`.
 
 `attribute_address` is an address into the `attributes` region. `attribute_count` attributes should be read at this address.
 
 `child_address` is an address into the `elements` region. `child_count` elements should be read at this address.
 
-The root element of the data tree is located at the address `0:0`.
+The root element of the data tree is always located at the address `0:0` and always has the name `__root__`.
 
 # Extensions
 
