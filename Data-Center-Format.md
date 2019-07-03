@@ -141,7 +141,7 @@ struct DataCenterAddress
 };
 ```
 
-Here, `segment_index` is a zero-based index into the `segments` array of the segmented region, while `element_index` is a zero-based index into the `elements` array of the segment.
+Here, `segment_index` is a zero-based index into the `segments` array of the segmented region, while `element_index` is a zero-based index into the `elements` array of the segment. Addresses are typically written as `segment_index:element_index` in textual form.
 
 # String Tables
 
@@ -193,9 +193,19 @@ struct DataCenterElement
 };
 ```
 
+`name_index` is a one-based index into the `addresses` region of the `names` table. If this value is `0`, it indicates that this element has no name or associated data of any kind, and should be disregarded; in this case, all other integer fields will be `0`, and address fields `0:0`.
+
 `extension_index` is a zero-based index into the `extensions` region.
 
 `extension_flags` is currently `0`.
+
+`attribute_count` and `child_count` indicate how many attributes and child elements should be read for this element, respectively. If a count field is `0`, then the corresponding address field is `0:0`.
+
+`attribute_address` is an address into the `attributes` region. `attribute_count` attributes should be read at this address.
+
+`child_address` is an address into the `elements` region. `child_count` elements should be read at this address.
+
+The root element of the data tree is located at the address `0:0`.
 
 # Extensions
 
