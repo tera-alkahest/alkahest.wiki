@@ -12,8 +12,8 @@ This page describes the packed `.dat` data center format used by TERA, and the u
 
 Before reading, please understand that this page omits two key details:
 
-* The string normalization function.
-* The string hash function.
+* The string normalization function (`string normalize(string value)`).
+* The string hash function (`uint32_t hash(string value)`).
 
 These are not necessary for interpreting the format; they are only relevant if one wishes to construct or modify a data center file for consumption by the game. As doing so would (unfortunately) enable a staggering amount of exploits, this page intentionally omits these. Of course, they can be found by reverse engineering `TERA.exe`, but this is beyond the average malicious actor's abilities, hence this decision.
 
@@ -168,7 +168,7 @@ struct DataCenterString
 };
 ```
 
-`hash` is a hash code for the string. In a typical data center file, there is only a very tiny amount of hash collisions.
+`hash` is a hash code for the string, given by the expression `hash(value)` where `value` is the string value. In a typical data center file, there is only a very tiny amount of hash collisions.
 
 `length` is the length of the string in terms of UTF-16LE code units, including the `NUL` character.
 
@@ -258,6 +258,6 @@ enum DataCenterTypeCode : uint8_t
 };
 ```
 
-`extended_code` specifies extra information based on the value of `type_code`. If `type_code` is `DATA_CENTER_TYPE_CODE_INT`, then the `is_boolean` field indicates whether the attribute's value is constrained to `1` (`true`) and `0` (`false`). If `type_code` is `DATA_CENTER_TYPE_CODE_STRING`, then the `value_hash` field is set.
+`extended_code` specifies extra information based on the value of `type_code`. If `type_code` is `DATA_CENTER_TYPE_CODE_INT`, then the `is_boolean` field indicates whether the attribute's value is constrained to `1` (`true`) and `0` (`false`). If `type_code` is `DATA_CENTER_TYPE_CODE_STRING`, then the `value_hash` field is set to `hash(normalize(value))` where `value` is the string value.
 
 `value` holds the attribute value and is interpreted according to `type_code` and `extended_code`. In the case of `DATA_CENTER_TYPE_CODE_STRING`, the `a` field holds an address into the `data` region of the `values` table. For other type codes, the value is written directly.
