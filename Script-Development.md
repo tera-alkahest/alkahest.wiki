@@ -1,4 +1,4 @@
-Scripting is the recommended way of extending Alkahest. This is a quick guide to getting started with scripting in C#, using an example script package called `simple_test`. Replace that name (and other related names under the Conventions section(s) below) with whatever is appropriate.
+Scripting is the recommended way of extending Alkahest. This is a quick guide to getting started with scripting in C#, using an example script package called `simple_test`. Replace that name (and other related names under the Conventions section below) with whatever is appropriate.
 
 # Conventions
 
@@ -18,8 +18,6 @@ Scripting is the recommended way of extending Alkahest. This is a quick guide to
 Your `Main.cs` should look like this:
 
 ```csharp
-using Alkahest.Core.Logging;
-using Alkahest.Core.Net.Game;
 using Alkahest.Plugins.CSharp;
 
 namespace Alkahest.Scripts.SimpleTest
@@ -41,16 +39,17 @@ namespace Alkahest.Scripts.SimpleTest
 
 You can have as many other C# files as you need, nested arbitrarily in sub-directories. `Main.cs` is special, however, as Alkahest will look for a class containing the `__Start__` and `__Stop__` methods in this file only. So, every script package must have this file at the very least.
 
-`__Start__` is invoked when the proxy server is starting. This is where a script package should do its startup work such as loading configuration, registering packet handlers, adding commands, etc. The `context` parameter provides core functionality used by most script packages:
+`__Start__` is invoked when the proxy server is starting. This is where a script package should do its startup work such as loading configuration, registering packet handlers, adding commands, etc. `__Stop__` is invoked when the proxy server is stopping. Here, a script package should clean up any resources it acquired in `__Start__`.
 
-* Access to a list of proxy server objects, one for each official server, via the `Proxies` property. Packet handlers can be registered on the `Processor` property of each.
+The `context` parameter provides core functionality used by most script packages:
+
+* Access to a list of proxy server objects, one for each official server, via the `Proxies` property.
+* Packet handler registration via the `Dispatch` property.
 * Logging via the `Log` property (which should be used instead of normal console I/O).
 * Data center access via the `Data` property, which has full support for [LINQ](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq).
 * Management of configuration data in a `config.<region>.json` file (initially created from `config.json.default`) via the `LoadConfiguration` and `SaveConfiguration` methods, with support for simple migration between versions.
 * Registration of in-game commands via the `AddCommand` and `RemoveCommand` methods. For example, a command registered as `foo` can be invoked as `/!foo` or `/@foo` in the game, and can optionally receive arguments which the handler can parse.
 * Displaying formatted/colored in-game system messages via the `Message` method.
-
-`__Stop__` is invoked when the proxy server is stopping. Here, a script package should clean up any resources it acquired in `__Start__`.
 
 # Debugging
 
@@ -95,6 +94,12 @@ You will also want to add a `.gitignore` file looking like this:
 ```
 
 (Alkahest adds `manifest.json` to keep track of installed package files. `config.<region>.json` files are created if your script package saves configuration data. You do not want these in Git.)
+
+To ensure consistent line endings, you can also add a `.gitattributes` file looking like this:
+
+```
+* text
+```
 
 You should also add `README.md` and `LICENSE.md` files for your script package. Which license you use is up to you, but I would recommend the [ISC License](https://spdx.org/licenses/ISC.html).
 
