@@ -17,61 +17,60 @@ Cons:
 
 In general, it is recommended to use scripting wherever possible.
 
-This is a quick guide to getting started with plugin development in C#, using an example plugin called `simple-test`.
+This is a quick guide to getting started with plugin development in C#, using an example plugin called `example`.
 
 # Conventions
 
-* GitHub repository name: `alkahest-simple-test`
-* Project name and namespace: `Alkahest.Plugins.SimpleTest`
-* Assembly name: `alkahest-simple-test.dll`
-* Plugin class name: `SimpleTestPlugin`
-* `Alkahest.Core.Plugins.IPlugin.Name` property: `"simple-test"`
+* GitHub repository name: `alkahest-example`
+* Project name and namespace: `Alkahest.Plugins.Example`
+* Assembly name: `alkahest-example.dll`
+* Plugin class name: `ExamplePlugin`
+* `Alkahest.Core.Plugins.IPlugin.Name` property: `"example"`
 
 # Setup
 
-1. Create a C# class library project targeting .NET Framework 4.7.2 called `Alkahest.Plugins.SimpleTest`.
-2. Go to the project's properties and set the assembly name to `alkahest-simple-test`.
+1. Create a C# class library project targeting .NET Framework 4.7.2 called `Alkahest.Plugins.Example`.
+2. Go to the project's properties and set the assembly name to `alkahest-example`.
 3. Add a reference to the [`Alkahest.Core` NuGet package](https://www.nuget.org/packages/Alkahest.Core).
-4. Create a `SimpleTestPlugin.cs` file in your project.
+4. Create an `ExamplePlugin.cs` file in your project.
 
 # Basic Structure
 
-Your `SimpleTestPlugin.cs` file should look like this:
+Your `ExamplePlugin.cs` file should look like this:
 
 ```csharp
 using Alkahest.Core.Logging;
-using Alkahest.Core.Net.Game;
 using Alkahest.Core.Plugins;
 
-namespace Alkahest.Plugins.SimpleTest
+namespace Alkahest.Plugins.Example
 {
-    public sealed class SimpleTestPlugin : IPlugin
+    public sealed class ExamplePlugin : IPlugin
     {
-        public string Name => "simple-test";
+        public string Name => "example";
 
-        static readonly Log _log = new Log(typeof(SimpleTestPlugin));
+        static readonly Log _log = new Log(typeof(ExamplePlugin));
 
         readonly PluginContext _context;
 
-        SimpleTestPlugin(PluginContext context)
+        ExamplePlugin(PluginContext context)
         {
             _context = context;
         }
 
         public void Start()
         {
-            _log.Basic("Simple test plugin started");
+            _log.Basic("Example plugin started");
         }
 
         public void Stop()
         {
-            _log.Basic("Simple test plugin stopped");
+            _log.Basic("Example plugin stopped");
         }
     }
 }
 ```
 
-You do not need to register your plugin class anywhere; simply implementing `Alkahest.Core.Plugins.IPlugin` and adding a constructor taking an `Alkahest.Core.Plugins.PluginContext` parameter is enough for Alkahest to find and instantiate your plugin class. The `context` parameter provides functionality such as data center access and a list of server proxy (`Alkahest.Core.Net.Game.GameProxy`) objects, each corresponding to an official server. For example, on EU, you would get 4 objects - one for each of Killian, Mystel, Seren, and Yurian. You can register packet handlers through the methods on the `Processor` property of each object.
+You do not need to register your plugin class anywhere; simply implementing `Alkahest.Core.Plugins.IPlugin` and adding a constructor taking an `Alkahest.Core.Plugins.PluginContext` parameter is enough for Alkahest to find and instantiate your plugin class. The `context` parameter provides functionality such as packet handling, data center access, and a list of server proxy (`Alkahest.Core.Net.Game.GameProxy`) objects, each corresponding to an official server. For example, on EU, you would get 4 objects - one for each of Killian, Mystel, Seren, and Yurian.
 
 `Start` is invoked when the proxy server is starting. This is where a plugin should do its startup work; do not perform significant work in the constructor as a plugin will be instantiated even if it is disabled.
 
@@ -81,7 +80,7 @@ The `_log` field is used for logging rather than sending messages directly to th
 
 # Workflow
 
-After compiling the plugin, copy `alkahest-simple-test.dll` into the `Plugins` sub-directory in your Alkahest directory. Start Alkahest and your plugin should be loaded.
+After compiling the plugin, copy `alkahest-example.dll` into the `Plugins` sub-directory in your Alkahest directory. Start Alkahest and your plugin should be loaded.
 
 # Debugging
 
