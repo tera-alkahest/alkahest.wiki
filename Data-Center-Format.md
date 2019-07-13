@@ -260,6 +260,10 @@ enum DataCenterTypeCode : uint8_t
 };
 ```
 
-`extended_code` specifies extra information based on the value of `type_code`. If `type_code` is `DATA_CENTER_TYPE_CODE_INT`, then the `is_boolean` field indicates whether the attribute's value is constrained to `1` (`true`) and `0` (`false`). If `type_code` is `DATA_CENTER_TYPE_CODE_STRING`, then `value_hash` is given by the expression `hash(normalize(value)) & 0xFFFF` where `value` is the string value.
+`extended_code` specifies extra information based on the value of `type_code`:
+
+* If `type_code` is `DATA_CENTER_TYPE_CODE_INT`, then the `is_boolean` field indicates whether the attribute's value is constrained to `1` (`true`) and `0` (`false`).
+* If `type_code` is `DATA_CENTER_TYPE_CODE_FLOAT`, then `extended_code` is zeroed.
+* If `type_code` is `DATA_CENTER_TYPE_CODE_STRING`, then `value_hash` is given by the expression `hash(normalize(value)) & 0xFFFF` where `value` is the string value.
 
 `value` holds the attribute value and is interpreted according to `type_code` and `extended_code`. In the case of `DATA_CENTER_TYPE_CODE_STRING`, the `a` field holds an address into the `data` region of the `values` table. For other type codes, the value is written directly and is accessed through the `i`, `b`, or `f` fields.
