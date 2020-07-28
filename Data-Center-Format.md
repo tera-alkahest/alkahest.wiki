@@ -193,7 +193,9 @@ struct DataCenterElement
     uint16_t attribute_count;
     uint16_t child_count;
     DataCenterAddress attribute_address;
+    uint32_t padding_1;
     DataCenterAddress child_address;
+    uint32_t padding_2;
 };
 ```
 
@@ -208,6 +210,8 @@ struct DataCenterElement
 `attribute_address` is an address into the `attributes` region. `attribute_count` attributes should be read at this address.
 
 `child_address` is an address into the `elements` region. `child_count` elements should be read at this address.
+
+`padding_1` and `padding_2` are meaningless.
 
 The root element of the data tree is always located at the address `0:0` and always has the name `__root__`.
 
@@ -244,6 +248,7 @@ struct DataCenterAttribute
         float f;
         DataCenterAddress a;
     } value;
+    uint32_t padding;
 };
 ```
 
@@ -267,3 +272,5 @@ enum DataCenterTypeCode : uint8_t
 * If `type_code` is `DATA_CENTER_TYPE_CODE_STRING`, then `value_hash` is given by the expression `hash(normalize(value)) & 0xFFFF` where `value` is the string value.
 
 `value` holds the attribute value and is interpreted according to `type_code` and `extended_code`. In the case of `DATA_CENTER_TYPE_CODE_STRING`, the `a` field holds an address into the `data` region of the `values` table. For other type codes, the value is written directly and is accessed through the `i`, `b`, or `f` fields.
+
+`padding` is meaningless.
